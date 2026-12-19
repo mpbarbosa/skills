@@ -52,6 +52,12 @@ and `session-pending` check 2 is where you will first see it.
 **3. Then remove your own artefacts** — worktrees, branches, servers, background
 tasks. This is the destructive half and everything in it is yours only.
 
+That includes working copies you wrote outside the repository, which
+`session-pending` lists from your transcript. Delete one only when the thing it
+copies is still kept somewhere else, by its exact path, after naming that path
+and its size. Never delete a deliverable the user asked for, and never delete by
+pattern: `~/Downloads/*.zip` matches files you did not write.
+
 ## The asymmetry that governs every command here
 
 The same command is routine cleanup or irreversible loss, depending on whether

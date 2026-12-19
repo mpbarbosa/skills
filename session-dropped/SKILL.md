@@ -71,6 +71,9 @@ Confirm these by recall rather than command, since nothing else can:
 - **Promises** — did every handoff get acknowledged, or only sent? A message
   delivered to a session that never replied is not a completed handoff.
 - **Anything you said you would do next.**
+- **Copies you wrote outside the repository** — an export, a download, an
+  unpacked archive. None of the five places above covers them. Re-read the tool
+  results that wrote them, then `ls` each path: gone, or deliberately kept?
 
 ## The shared checkout is part of "clear"
 

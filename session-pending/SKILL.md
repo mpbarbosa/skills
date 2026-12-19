@@ -172,6 +172,27 @@ from a system you no longer have access to. Closing the window does not delete
 any of it, so this is a Mention rather than a blocker — but say it, because
 nothing else here will, and "it is gitignored" is not the same as "it is safe".
 
+**Nor can it see what you wrote outside the repository.** A transcript export,
+a downloaded attachment, an archive you unpacked to read: none of it is under
+the root, so no check in this document reaches it. Measured in a session that
+had exported another session's transcript to read it:
+
+    git status --porcelain --untracked-files=all   -> 0 lines
+    git status --porcelain --ignored=matching      -> 0 lines
+    the /proc sweep from check 5, tabs_context     -> nothing of yours
+    ls -l ~/Downloads/session-export-<n>.zip       -> 871 KB, still there
+
+The export tool writes to `~/Downloads`, which nothing cleans, and that copy
+held another session's conversation, personal addresses included. **Find these
+in your own transcript, not with `find`**: a sweep of `~/Downloads` or `/tmp`
+returns everyone's files and cannot tell you which are yours, while the tool
+result that wrote each one names its path. Split them in two. A *deliverable*
+the user asked for, such as a skill you installed or a report you saved, stays,
+and is not a finding. A *working copy* that duplicates something still kept
+elsewhere is a Mention, and a stronger one when it holds personal data or
+another session's words. A session's own scratch directory is cleared by the
+system and is noise, unless it holds such a copy.
+
 **When check 1 finds work of your own, the commit is the hazard — not the dirt.**
 This is a shared checkout, so `HEAD` and the index are process-global: a `git add`
 can sweep in a file another session wrote between your two commands, and a
@@ -405,6 +426,7 @@ no to from memory:
 | A server you started | Mention — give the PID and what it serves |
 | A read-only tab you opened, still open | Mention — it outlives the window in the user's browser; close it by `tabId` and say so |
 | Irreplaceable captured data in an ignored path | Mention — closing does not delete it, but nothing protects it either |
+| A working copy you wrote outside the repository | Mention — no check sees it and nothing removes it; name the path, and say so when it holds personal data |
 | Uncommitted work **someone else wrote** | Mention — flag it, never commit it |
 | Behind the default branch | Ignore |
 
